@@ -118,10 +118,62 @@
 @media (max-width: 900px) {
   .video-container {
     max-width: 100%;
+    margin-top: 14px; /* asegura separación cuando el video va debajo del texto */
   }
+  /* el video ya se muestra debajo porque el markup pone primero el texto y luego el video */
 }
 
+/* ====== Ajustes solicitados del footer: centrado, color rosado y separadores bonitos ====== */
+.site-footer {
+  border-top: 0; /* quitamos la línea simple para usar una franja más creativa */
+  position: relative;
+}
+.site-footer::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; height:6px;
+  /* franja decorativa con degradado rosado */
+  background: linear-gradient(90deg, rgba(176,133,92,.15), rgba(176,133,92,.45), rgba(176,133,92,.15));
+}
+.site-footer .container{
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  gap:10px;
+}
+.site-footer .brand{
+  color:var(--accent);               /* rosado */
+  justify-content:center;
+}
+.site-footer .brand .copy{ color:var(--accent); opacity:.85; }
+.site-footer .footer-nav{
+  justify-content:center;
+  gap:0;                             /* quitamos el gap para usar separadores con pseudo-elementos */
+}
+.site-footer .footer-nav a{
+  color:var(--accent);               /* rosado */
+  padding:0 12px;
+  position:relative;
+}
+.site-footer .footer-nav a + a::before{
+  content:"";
+  position:absolute;
+  left:0; top:50%;
+  transform:translateY(-50%);
+  width:1px; height:14px;
+  /* separador vertical sutil y moderno con degradado */
+  background: linear-gradient(to bottom, transparent, rgba(176,133,92,.55), transparent);
+}
+.site-footer .footer-nav a:hover{ text-decoration:underline }
 
+/* ====== FIN ajustes footer ====== */
+
+/* ====== FIX: forzar una sola columna en móvil para que el video quede debajo ====== */
+@media (max-width: 900px){
+  .hero-grid{
+    grid-template-columns: 1fr !important; /* sobreescribe el 1fr 1fr definido más abajo */
+  }
+}
   </style>
 </head>
 <body>
@@ -244,7 +296,7 @@
   <section class="cta-banner">
     <div class="container">
       <h2>Es tu momento de crecer</h2>
-      <p>Impulsa tu marca, tus ingresos y tu confianza — empieza hoy.</p>
+    <p>Impulsa tu marca, tus ingresos y tu confianza — empieza hoy.</p>
       <!-- CTA abre en nueva pestaña -->
       <a class="cta" href="https://www.liannyliberacy.com/accesoalacomunidad" target="_blank" rel="noopener">Únete Ya</a>
     </div>
