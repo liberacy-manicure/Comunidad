@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Las que nunca se rinden</title>
+  <meta name="description" content="Comunidad para manicuristas: cursos, mentoría y soporte para crecer en Instagram y monetizar tu talento." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-deep:#F9DCE2;
+      --text:#FFFFFF;
+      --text-dim:#B0855C;
+      --accent:#B0855C;
+      --ink:#6B3E47;
+      --muted:#8C5A61;
+      --card:#ffffff;
+      --radius:18px;
+      --container:1160px;
+      --shadow:0 10px 24px rgba(0,0,0,.15);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; color:var(--ink); background:var(--bg-deep)}
+    a{color:inherit}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--container); margin-inline:auto; padding:clamp(16px,2.5vw,28px)}
+
+    .hero{background:var(--bg-deep); color:var(--ink); position:relative; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:clamp(24px,5vw,56px); align-items:center}
+    @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}}
+    .eyebrow{font-weight:700; letter-spacing:.04em; color:var(--accent); text-transform:uppercase; font-size:.8rem}
+    .title{font-size:clamp(32px,5vw,56px); line-height:1.05; font-weight:800; margin:.35rem 0 1rem; color:var(--ink)}
+    .subtitle{color:var(--muted); font-size:clamp(15px,1.5vw,19px); max-width:62ch}
+    .cta{display:inline-block; margin-top:22px; background:var(--accent); color:#fff; font-weight:700; padding:14px 22px; border-radius:12px; text-decoration:none; box-shadow:0 10px 20px rgba(176,133,92,.25); transition:transform .2s ease, background .2s ease}
+    .cta:hover{transform:translateY(-1px) scale(1.03); background:#a0744e}
+    .cta:active{transform:scale(0.97)}
+    .cta:focus-visible{outline:3px solid #ffe08a; outline-offset:3px}
+    .hero-img,.video-container{border-radius:var(--radius); overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.15); border:1px solid rgba(0,0,0,.05); aspect-ratio:16/9}
+    .price-note{margin-top:8px; font-size:.9rem; color:var(--muted)}
+
+    .benefits{background:var(--bg-deep); padding-bottom:clamp(28px,6vw,100px)}
+    .benefits .band{border:4px solid var(--accent); border-radius:20px; padding:clamp(16px,3vw,28px); background:#fff}
+    .benefits h2{margin-top:0; text-align:center; font-size:1.8rem; color:var(--ink); margin-bottom:1.5rem}
+    .benefits-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(16px,2.2vw,28px)}
+    @media (max-width: 900px){.benefits-grid{grid-template-columns:1fr}}
+    .card{background:var(--card); border:2px solid var(--text-dim); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-6px); box-shadow:0 8px 18px rgba(200,124,133,.25)}
+    .card h3{margin:0; font-size:1.15rem; color:var(--ink)}
+    .card .underline{display:inline-block; height:3px; width:42px; background:var(--accent); border-radius:999px; margin:.4rem 0 .6rem}
+    .card p{margin:0; color:var(--muted)}
+
+    .courses{background:linear-gradient(180deg,#fff 0%,#FCEEF2 100%); padding:clamp(36px,5vw,80px) 0}
+    .courses h2{text-align:center; font-size:2rem; margin-bottom:1rem; color:var(--ink)}
+    .courses-sub{max-width:760px; margin:0 auto 22px; text-align:center; color:var(--muted)}
+    .scroller{overflow-x:auto; padding:12px 0 6px; scroll-snap-type:x mandatory}
+    .courses-row{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,320px); gap:18px; padding:0 20px}
+    .course-card{position:relative; border-radius:22px; height:380px; color:#fff; cursor:pointer; overflow:hidden; scroll-snap-align:start; outline:1px solid rgba(176,133,92,.35); box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease}
+    .course-card:hover{transform:translateY(-6px); box-shadow:0 18px 36px rgba(0,0,0,.22)}
+    .course-bg{position:absolute; inset:0; background-size:cover; background-position:center}
+    .course-scrim{position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 65%, rgba(0,0,0,.8) 100%)}
+    .course-badge{position:absolute; top:14px; left:14px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); padding:6px 10px; border-radius:999px; font-size:.8rem; letter-spacing:.02em}
+    .course-title{position:absolute; left:16px; right:16px; bottom:62px; font-weight:800; font-size:1.35rem; line-height:1.15}
+    .course-cta{position:absolute; left:16px; bottom:16px; background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:12px; font-weight:700}
+    .courses-hint{display:flex; align-items:center; gap:8px; justify-content:center; color:var(--muted); font-size:.9rem; margin-top:8px}
+
+    .howitworks{background:#FCEEF2; padding:clamp(40px,6vw,80px) 0}
+    .howitworks .container{max-width:800px}
+    .howitworks h2{ text-align:left; font-size:2rem; margin-bottom:.5rem; color:var(--ink); position:relative; display:inline-block }
+    .howitworks h2::after{ content:""; display:block; height:3px; width:42px; background:var(--accent); border-radius:999px; margin-top:6px }
+    .howitworks p{color:var(--ink); margin-bottom:1rem}
+    .howitworks .cta-row{ text-align:center; margin-top:20px }
+
+    .testimonios{background:#fff; padding:clamp(40px,6vw,80px) 0}
+    .testimonios .band{border:4px solid var(--accent); border-radius:20px; padding:clamp(16px,3vw,28px); background:#fff}
+    .testimonios h2{ text-align:center; font-size:2rem; margin-bottom:1rem; color:var(--ink) }
+    .testimonios p.sub{ max-width:720px; margin:0 auto 24px; text-align:center; color:var(--muted) }
+    .senja-shell{ max-width:min(1120px, 94vw); margin:0 auto; }
+    .scroll-area{ overflow:hidden; border-radius:16px; }
+
+    .scroller::-webkit-scrollbar{height:10px}
+    .scroller::-webkit-scrollbar-thumb{background:var(--text-dim); border-radius:999px}
+    .scroller{scrollbar-width:thin; scrollbar-color:var(--text-dim) transparent}
+
+    /* CTA Banner */
+    .cta-banner{background:var(--bg-deep); padding:clamp(40px,6vw,90px) 0; text-align:center}
+    .cta-banner h2{margin:0 0 8px; font-size:clamp(26px,4vw,40px); color:var(--ink); font-weight:800}
+    .cta-banner p{margin:0 auto 16px; max-width:68ch; color:var(--ink)}
+
+    /* Footer */
+    .site-footer{background:#fff; border-top:1px solid rgba(0,0,0,.06);}
+    .site-footer .container{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; padding-bottom:18px}
+    .site-footer .brand{font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px}
+    .site-footer .brand .copy{font-weight:600; color:var(--muted)}
+    .site-footer .footer-nav{display:flex; flex-wrap:wrap; gap:14px}
+    .site-footer .footer-nav a{color:var(--muted); text-decoration:none; font-weight:600}
+    .site-footer .footer-nav a:hover{text-decoration:underline}
+
+/* Video más grande en escritorio */
+.video-container {
+  max-width: 900px;   /* antes 600px */
+  aspect-ratio: 16/9;
+  width: 100%;        /* ocupa todo el espacio disponible */
+}
+
+/* Ajustar la grilla para darle más espacio al video */
+.hero-grid {
+  grid-template-columns: 1fr 1fr; /* antes 1.15fr 0.85fr */
+}
+
+/* En pantallas pequeñas sigue ocupando todo el ancho */
+@media (max-width: 900px) {
+  .video-container {
+    max-width: 100%;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Comunidad</div>
+        <h1 class="title">Las que nunca se rinden</h1>
+        <p class="subtitle">La comunidad creada por y para manicuristas que quieren dar el siguiente paso en su carrera. Aquí no solo aprenderás cómo crecer en Instagram y convertir tu talento en ingresos reales, también encontrarás un espacio donde compartir, inspirarte y avanzar junto a mujeres que, como tú, no se rinden nunca.</p>
+        <!-- CTAs abren en nueva pestaña -->
+        <a class="cta" href="https://www.liannyliberacy.com/accesoalacomunidad" target="_blank" rel="noopener">Entrar a la comunidad</a>
+        <p class="price-note">Por solo 49 USD mensuales</p>
+      </div>
+      <div class="video-container">
+        <iframe
+          src="https://player.vimeo.com/video/1052055157?h=25090ae5ef&title=0&byline=0&portrait=0&autopause=0&muted=1&autoplay=1&loop=1&background=1"
+          title="Video de bienvenida"
+          frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          style="width:100%;height:100%;border:0;display:block;"
+        ></iframe>
+      </div>
+    </div>
+  </header>
+
+  <section id="beneficios" class="benefits">
+    <div class="container band">
+      <h2>Beneficios de unirte a la comunidad</h2>
+      <div class="benefits-grid">
+        <article class="card"><h3>Estrategias comprobadas</h3><span class="underline"></span><p>Aprende paso a paso cómo crecer en Instagram y atraer clientes reales.</p></article>
+        <article class="card"><h3>Convertir seguidores en clientes</h3><span class="underline"></span><p>Recibirás tácticas específicas para vender tus servicios de manera ética y efectiva.</p></article>
+        <article class="card"><h3>Comunidad activa y solidaria</h3><span class="underline"></span><p>Conéctate con más de 500 manicuristas que comparten logros, consejos y apoyo constante.</p></article>
+        <article class="card"><h3>Mentoría de Lianny</h3><span class="underline"></span><p>Acceso directo a Lianny para resolver dudas y recibir orientación personalizada.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cursos" class="courses">
+    <h2>Nuestros cursos</h2>
+    <p class="courses-sub">Dentro de la comunidad encontrarás todo lo que necesitas para llevar tu negocio de uñas al siguiente nivel: cursos especializados, estrategias de marketing en Instagram, mentorías con Lianny, retos semanales y soporte constante de la comunidad.</p>
+    <div class="scroller" aria-label="Listado de cursos (desliza)">
+      <div class="courses-row">
+        <!-- Polygel para principiantes -->
+        <article class="course-card" data-course="contenido" role="button" tabindex="0" aria-label="Abrir Curso de polygel para principiantes">
+          <div class="course-bg" style="background-image:url('https://assets.skool.com/f/2edf17cbd2464f7a92612ed5e38672f2/c0884fc4f79044e487e3d81b009218b7450364d2f94a4a9096d055c6238e4b48')"></div>
+          <div class="course-scrim"></div>
+          <span class="course-badge">7 módulos</span>
+          <h3 class="course-title">Curso de polygel para principiantes</h3>
+          <button class="course-cta" aria-hidden="true">Ver detalles</button>
+        </article>
+
+        <!-- Monetización -> Instagram desde 0 -->
+        <article class="course-card" data-course="monetizacion" role="button" tabindex="0" aria-label="Abrir Curso de Instagram desde 0">
+          <div class="course-bg" style="background-image:url('https://assets.skool.com/f/2edf17cbd2464f7a92612ed5e38672f2/04ec649fb30745c5920479eab28ac5efeacc5de806444c35bd34df7937eef32f')"></div>
+          <div class="course-scrim"></div>
+          <span class="course-badge">3 módulos</span>
+          <h3 class="course-title">Curso de Instagram desde 0</h3>
+          <button class="course-cta" aria-hidden="true">Ver detalles</button>
+        </article>
+
+        <!-- Ads -> Grabación de Video -->
+        <article class="course-card" data-course="ads" role="button" tabindex="0" aria-label="Abrir Curso de Grabación de Video">
+          <div class="course-bg" style="background-image:url('https://assets.skool.com/f/2edf17cbd2464f7a92612ed5e38672f2/93a1db4a91a14d32b8971e91829fd9ba116ed4c3ec3c49feb8ebe90712cd7291')"></div>
+          <div class="course-scrim"></div>
+          <span class="course-badge">5 módulos</span>
+          <h3 class="course-title">Curso de Grabación de Video</h3>
+          <button class="course-cta" aria-hidden="true">Ver detalles</button>
+        </article>
+
+        <!-- Nuevo: VN Editor Básico -->
+        <article class="course-card" data-course="vn" role="button" tabindex="0" aria-label="Abrir Curso de VN Editor Básico">
+          <div class="course-bg" style="background-image:url('https://assets.skool.com/f/2edf17cbd2464f7a92612ed5e38672f2/b13da17b6869443a98983b975db304191467b35c9a1e4e448566c4d205f73a7a')"></div>
+          <div class="course-scrim"></div>
+          <span class="course-badge">3 módulos</span>
+          <h3 class="course-title">Curso de VN Editor Básico</h3>
+          <button class="course-cta" aria-hidden="true">Ver detalles</button>
+        </article>
+      </div>
+    </div>
+    <div class="courses-hint">Desliza para ver más →</div>
+  </section>
+
+  <section class="howitworks">
+    <div class="container">
+      <h2>¿Cómo funciona la comunidad Las que nunca se rinden?</h2>
+      <p>La comunidad Las que nunca se rinden, liderada por Lianny Liberacy, no es un simple grupo en línea: es un ecosistema pensado para que las manicuristas conviertan Instagram en su mejor vitrina de clientes y logren resultados que antes parecían imposibles.</p>
+      <p>Aquí tienes acceso a todo lo que necesitas para crecer como profesional:</p>
+      <p><strong>Acceso ilimitado a contenido exclusivo</strong><br>Tendrás a tu disposición una biblioteca digital en Skool, con lecciones prácticas, guías paso a paso y recursos actualizados para potenciar tu marca en Instagram. Podrás entrar cuando quieras, desde donde estés y avanzar a tu propio ritmo.</p>
+      <p><strong>Mentorías periódicas con Lianny</strong><br>No estarás sola. En sesiones privadas y grupales con Lianny, recibirás la orientación directa que necesitas para aplicar lo aprendido a tu negocio de uñas. Resolverás tus dudas en vivo y obtendrás consejos personalizados para tu caso.</p>
+      <p><strong>Soporte y acompañamiento constante</strong><br>Formarás parte de una comunidad activa y solidaria de manicuristas de distintas partes del mundo. Podrás compartir tus avances, pedir retroalimentación y mantenerte motivada gracias a la energía del grupo. Aquí cada logro se celebra y cada obstáculo se convierte en aprendizaje.</p>
+      <p><strong>Retos semanales para avanzar paso a paso</strong><br>La comunidad no se trata solo de aprender, sino de hacer y ver resultados reales. Cada semana tendrás retos diseñados para ayudarte a poner en práctica lo aprendido: desde crear publicaciones estratégicas, mejorar la interacción con tus seguidores hasta diseñar promociones irresistibles.</p>
+      <p><strong>Flexibilidad total</strong><br>¿No pudiste estar en una sesión en vivo? No pasa nada. Todo queda grabado para que lo revises cuando quieras. Tú eliges tu ritmo, sin presión, pero siempre con el acompañamiento necesario para que no te detengas.</p>
+      <p><strong>En pocas palabras:</strong><br>En Las que nunca se rinden encontrarás conocimiento, mentoría, acompañamiento y acción. Es el espacio donde tu talento deja de ser solo una pasión y se convierte en un negocio rentable.</p>
+      <div class="cta-row">
+        <p style="margin-bottom:6px"><strong>No es un curso más. Es una comunidad que impulsa, reta y transforma.</strong></p>
+        <!-- CTA abre en nueva pestaña -->
+        <a class="cta" href="https://www.liannyliberacy.com/accesoalacomunidad" target="_blank" rel="noopener">Empieza hoy</a>
+        <p class="price-note">Por solo 49 USD mensuales</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonios">
+    <div class="container band">
+      <h2>Historias reales de crecimiento</h2>
+      <p class="sub">Resultados y experiencias de manicuristas que transformaron su marca y sus ingresos dentro de la comunidad.</p>
+      <div class="senja-shell">
+        <div class="scroll-area">
+          <!-- Senja Embed: usa HTTPS (no funciona en file://) -->
+          <script src="https://widget.senja.io/widget/b3e0c1b3-8a74-43be-9a33-45dd8ffcdc61/platform.js" type="text/javascript" async></script>
+          <div class="senja-embed" data-id="b3e0c1b3-8a74-43be-9a33-45dd8ffcdc61" data-mode="shadow" data-lazyload="false" style="display:block; width:100%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner solicitada -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Es tu momento de crecer</h2>
+      <p>Impulsa tu marca, tus ingresos y tu confianza — empieza hoy.</p>
+      <!-- CTA abre en nueva pestaña -->
+      <a class="cta" href="https://www.liannyliberacy.com/accesoalacomunidad" target="_blank" rel="noopener">Únete Ya</a>
+    </div>
+  </section>
+
+  <!-- Footer moderno -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="brand">Las que nunca se rinden <span class="sep">•</span> <span class="copy">© 2025</span></div>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="https://liberacy-manicure.github.io/preguntas_frecuentes/" target="_blank" rel="noopener">Preguntas frecuentes</a>
+        <a href="#" id="open-privacy">Políticas de privacidad</a>
+        <a href="#" id="open-terms">Términos de uso</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="popup" id="popup" hidden></div>
+
+  <script>
+    // Popup Cursos (estilo unificado + scrollbar moderno)
+    (function(){
+      const data = {
+        // Polygel
+        contenido:{
+          title:'Curso de polygel para principiantes',
+          desc: `
+            <h4>Objetivos del Curso</h4>
+            <ul>
+              <li>Dominar paso a paso la técnica de Polygel desde cero.</li>
+              <li>Conocer la anatomía de la uña y la química del producto para lograr resultados profesionales y seguros.</li>
+              <li>Aprender a preparar correctamente la uña y aplicar el producto en clientas reales.</li>
+              <li>Desarrollar habilidades prácticas con un enfoque teórico + práctico en cada módulo.</li>
+              <li>Brindar un servicio de calidad que haga que tus clientas vuelvan y te recomienden.</li>
+              <li>Obtener un certificado oficial que respalde tu formación.</li>
+            </ul>
+            <h4>Beneficios</h4>
+            <ul>
+              <li>Tendrás la confianza de aplicar Polygel de manera profesional, sin improvisar.</li>
+              <li>Accederás a un cuaderno de trabajo y plantillas que te guiarán en tu proceso.</li>
+              <li>Construirás una base sólida para emprender tu negocio en el mundo de las uñas.</li>
+              <li>Ahorrarás tiempo y errores al aprender con una guía clara y estructurada.</li>
+              <li>Disfrutarás de un aprendizaje práctico y real, no solo teoría.</li>
+              <li>Podrás participar en el sorteo de una caja sorpresa para impulsar tu emprendimiento.</li>
+              <li>Al finalizar, contarás con las herramientas para atraer más clientas e incrementar tus ingresos.</li>
+            </ul>
+            <h4>Módulos del Curso</h4>
+            <ol>
+              <li><strong>La verdad:</strong> Polygel, diferencias con el acrílico y principales ventajas.</li>
+              <li><strong>Anatomía de la uña:</strong> Conoce su estructura y cuidados esenciales.</li>
+              <li><strong>Química del producto:</strong> Aprende cómo funciona y cómo aprovecharlo al máximo.</li>
+              <li><strong>Materiales básicos:</strong> Lista completa para empezar y ofrecer un servicio increíble.</li>
+              <li><strong>Práctica inicial:</strong> Primeros pasos para familiarizarte con el Polygel.</li>
+              <li><strong>Aplicación en persona real:</strong> Limpieza, preparación, limado, tips, formas y correcta aplicación del producto.</li>
+              <li><strong>Retoque y servicio de excelencia:</strong> Técnicas de mantenimiento y cómo brindar una experiencia profesional.</li>
+            </ol>
+          `,
+          closeOnly:true
+        },
+        // Instagram desde 0
+        monetizacion:{
+          title:'Curso de Instagram desde 0',
+          desc: `
+            <h4>Objetivos del Curso</h4>
+            <ul>
+              <li>Entender las diferencias entre Instagram y otras plataformas como TikTok.</li>
+              <li>Crear tu cuenta de Instagram de manera correcta y profesional.</li>
+              <li>Diseñar un perfil atractivo que transmita confianza y claridad.</li>
+              <li>Redactar una biografía estratégica que convierta visitantes en seguidores y posibles clientes.</li>
+              <li>Desarrollar las bases de una presencia sólida en Instagram para tu negocio o marca personal.</li>
+            </ul>
+            <h4>Beneficios</h4>
+            <ul>
+              <li>Aprenderás a utilizar Instagram de manera estratégica, no solo como pasatiempo.</li>
+              <li>Sabrás cómo crear o mejorar tu perfil para que refleje profesionalismo.</li>
+              <li>Tendrás la seguridad de estar construyendo un perfil optimizado desde el inicio.</li>
+              <li>Te ahorrarás confusiones comunes y avanzarás con una guía clara y práctica.</li>
+              <li>Contarás con las bases necesarias para empezar a atraer más seguidores y clientes.</li>
+            </ul>
+            <h4>Módulos del Curso</h4>
+            <ol>
+              <li><strong>Primeros pasos en Instagram:</strong> Diferencia entre Instagram y TikTok. Cómo crear tu correo Gmail. Creación de tu cuenta en Instagram.</li>
+              <li><strong>Optimiza tu perfil:</strong> Cómo elegir un buen nombre. Estrategias para arreglar tu perfil. Decidir si crear una cuenta nueva o usar la existente.</li>
+              <li><strong>Biografía estratégica:</strong> Cómo redactar una biografía clara y atractiva. Transforma tu bio en una herramienta para atraer y conectar.</li>
+            </ol>
+          `,
+          closeOnly:true
+        },
+        // Grabación de Video
+        ads:{
+          title:'Curso de Grabación de Video',
+          desc: `
+            <h4>Objetivos del Curso</h4>
+            <ul>
+              <li>Aprender a grabar contenido de calidad usando solo tu teléfono, sin necesidad de grandes recursos.</li>
+              <li>Organizar y armar tu propio set de grabación con lo que tienes a mano.</li>
+              <li>Identificar los elementos más importantes al momento de grabar para no distraerte con lo innecesario.</li>
+              <li>Conocer diferentes tipos de tomas y cómo usarlas estratégicamente.</li>
+              <li>Completar un reto práctico de grabación para ganar confianza frente a la cámara.</li>
+            </ul>
+            <h4>Beneficios</h4>
+            <ul>
+              <li>Tendrás la seguridad de poder crear contenido atractivo aunque empieces con pocos recursos.</li>
+              <li>Aprenderás a armar tu espacio ideal de grabación para que tus videos se vean profesionales.</li>
+              <li>Evitarás perder tiempo en detalles innecesarios y te enfocarás en lo que realmente importa.</li>
+              <li>Conocerás tips y consejos prácticos que podrás aplicar desde el primer día.</li>
+              <li>Podrás practicar con una plantilla de tomas diseñada para guiarte paso a paso.</li>
+              <li>Lograrás transmitir tu trabajo de forma clara, atractiva y profesional en redes sociales.</li>
+            </ul>
+            <h4>Módulos del Curso</h4>
+            <ol>
+              <li><strong>Graba con lo que tienes:</strong> Cómo empezar con pocos recursos usando solo tu teléfono.</li>
+              <li><strong>Tu set ideal:</strong> Organización y armado del espacio de grabación.</li>
+              <li><strong>Enfócate en lo importante:</strong> Qué realmente marca la diferencia al grabar.</li>
+              <li><strong>Tomas y consejos prácticos:</strong> Diferentes tipos de tomas. Tips y recomendaciones para mejorar la calidad.</li>
+              <li><strong>Reto de grabación:</strong> Aplica lo aprendido con un ejercicio práctico. Incluye una plantilla de tomas para guiar tu práctica.</li>
+            </ol>
+          `,
+          closeOnly:true
+        },
+        // VN Editor Básico (nuevo)
+        vn:{
+          title:'Curso de VN Editor Básico',
+          desc: `
+            <h4>Objetivos del Curso</h4>
+            <ul>
+              <li>Conocer la interfaz de VN Editor y manejar las funciones básicas de edición.</li>
+              <li>Aprender a hacer zoom, ajustes y cortes de manera práctica.</li>
+              <li>Integrar voz en off, música y corrección de color para darle vida a tus videos.</li>
+              <li>Dominar el proceso de exportar y publicar tus creaciones con portadas atractivas.</li>
+              <li>Poner en práctica todo lo aprendido a través de un reto de edición.</li>
+            </ul>
+            <h4>Beneficios</h4>
+            <ul>
+              <li>Podrás editar tus propios videos sin necesidad de programas complicados ni costosos.</li>
+              <li>Aprenderás a darle un acabado más profesional y atractivo a tus grabaciones.</li>
+              <li>Tendrás la capacidad de crear contenido de calidad para Instagram.</li>
+              <li>Sabrás cómo añadir tu estilo personal a cada video con música, voz en off y color.</li>
+              <li>Ganarás confianza y fluidez al editar gracias al reto práctico de edición incluido.</li>
+            </ul>
+            <h4>Módulos del Curso</h4>
+            <ol>
+              <li><strong>Primeros pasos en VN:</strong> Cómo funciona la interfaz. Uso de zoom, ajustes y cortes.</li>
+              <li><strong>Creatividad en la edición:</strong> Agregar voz en off. Añadir música. Ajustes de color.</li>
+              <li><strong>Publica tu video:</strong> Verificación y exportación del proyecto. Cómo publicar y añadir portada. Reto de edición para aplicar todo lo aprendido.</li>
+            </ol>
+          `,
+          closeOnly:true
+        }
+      };
+
+      const popup = document.getElementById('popup');
+
+      function open(key){
+        const c = data[key]; if(!c) return;
+
+        const actions = c.closeOnly
+          ? `<div class="actions"><button class="cta close-btn" type="button">Cerrar</button></div>`
+          : `<div class="actions"><a class="cta" href="#">Ver temario</a></div>`;
+
+        // Estructura unificada (igual que otros popups) + cuerpo con scroll moderno
+        popup.innerHTML = `
+          <div role="dialog" aria-modal="true" class="modal">
+            <button class="close" aria-label="Cerrar">×</button>
+            <h3>${c.title}</h3>
+            ${c.desc ? `<div class="modal-body fancy-scroll">${c.desc}</div>` : ''}
+            ${actions}
+          </div>`;
+        popup.hidden = false;
+        document.body.style.overflow = 'hidden';
+        popup.querySelector('.close').focus();
+      }
+
+      function close(){ popup.hidden = true; document.body.style.overflow=''; }
+
+      // Cierre por overlay, botón X, tecla ESC y botón "Cerrar"
+      popup.addEventListener('click', e=>{
+        if(e.target===popup || e.target.classList.contains('close') || e.target.classList.contains('close-btn')) close();
+      });
+      document.addEventListener('keydown', e=>{ if(!popup.hidden && e.key==='Escape') close(); });
+
+      document.querySelectorAll('.course-card').forEach(card=>{
+        const key = card.getAttribute('data-course');
+        const openFn = ()=>open(key);
+        card.addEventListener('click', openFn);
+        card.addEventListener('keypress', e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openFn(); } });
+      });
+    })();
+  </script>
+
+  <!-- Script para abrir Políticas de privacidad y Términos de uso en el popup existente -->
+  <script>
+    (function(){
+      const popup = document.getElementById('popup');
+
+      function openModal(title, bodyHtml){
+        popup.innerHTML = `
+          <div role="dialog" aria-modal="true" class="modal">
+            <button class="close" aria-label="Cerrar">×</button>
+            <h3>${title}</h3>
+            <div class="modal-body fancy-scroll">${bodyHtml}</div>
+            <div class="actions"><button class="cta close-btn" type="button">Cerrar</button></div>
+          </div>`;
+        popup.hidden = false;
+        document.body.style.overflow = 'hidden';
+        popup.querySelector('.close').focus();
+      }
+
+      const privacy = document.getElementById('open-privacy');
+      if(privacy){
+        privacy.addEventListener('click', function(e){
+          e.preventDefault();
+          openModal('Políticas de Privacidad', `
+            <p>Respetamos tu privacidad. Usaremos tus datos solo para gestionar tu acceso a la comunidad y brindarte soporte.</p>
+            <p>Puedes solicitar acceso, rectificación o eliminación de tus datos en cualquier momento.</p>
+          `);
+        });
+      }
+
+      const terms = document.getElementById('open-terms');
+      if(terms){
+        terms.addEventListener('click', function(e){
+          e.preventDefault();
+          openModal('Términos de uso', `
+            <p>Acceso personal e intransferible. Respeta los derechos de autor y las normas de convivencia de la comunidad.</p>
+            <p>Podemos suspender el acceso ante incumplimientos graves. Este sitio se ofrece “tal cual”, sin garantías implícitas.</p>
+          `);
+        });
+      }
+    })();
+  </script>
+
+  <style>
+    /* Estilos del modal (incrustados al final para evitar FOUC) */
+    #popup{position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:9999}
+    #popup[hidden]{display:none}
+    #popup .modal{background:#fff; color:var(--ink); border-radius:16px; padding:28px; width:min(640px,92vw); box-shadow:var(--shadow); position:relative}
+    #popup .modal h3{margin:0 0 12px; font-size:1.4rem}
+    #popup .modal p{color:var(--muted)}
+    #popup .modal .modal-body{max-height:min(60vh,520px); overflow:auto; padding-right:6px; margin-bottom:14px}
+    #popup .modal .actions{display:flex; justify-content:center}
+    #popup .modal .close{position:absolute; top:10px; right:12px; background:none; border:none; font-size:1.6rem; cursor:pointer; color:var(--ink)}
+    /* Barra de scroll moderna para popups */
+    .fancy-scroll{scrollbar-width:thin; scrollbar-color:var(--text-dim) transparent}
+    .fancy-scroll::-webkit-scrollbar{width:10px}
+    .fancy-scroll::-webkit-scrollbar-thumb{background:var(--text-dim); border-radius:999px}
+    .fancy-scroll::-webkit-scrollbar-track{background:transparent}
+    #popup .modal ul, #popup .modal ol{margin:0 0 12px 20px}
+    #popup .modal li{margin:6px 0}
+  </style>
+</body>
+</html>
